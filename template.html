@@ -52,6 +52,7 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .staff{display:inline-block;margin-top:12px;padding:4px 12px;font-weight:900;background:var(--hold)}
 .staff.y{background:var(--g);color:var(--gi)}
 .staff.n{background:transparent;box-shadow:inset 0 0 0 2px var(--rt);color:var(--rt)}
+#city .staff.c,#city .staff.q{background:transparent;box-shadow:inset 0 0 0 2px}
 .sn{font-size:14px;margin-top:6px;max-width:44em}
 .g dl{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:6px 12px;margin-top:14px;font-size:15px;max-width:46em}
 dt{color:var(--sub);font-weight:700}
@@ -115,6 +116,7 @@ dt{color:var(--sub);font-weight:700}
     <li>持っていくのは4つ。地域の中高生の困りごと、使えそうな制度の名前、市の負担がいくらになるか、自分たちが受け持てること。</li>
     <li>聞くのは3つ。市の計画に合うか、もう使っている国の補助と重ならないか、いつまでに資料が要るか。</li>
     <li>4月からの予算に入れてもらうには、前の年の夏から秋に話しておきます。たとえば米原市の2027年度の予算は、10月30日に各課の要求を締め切り、1月に市長が決め、そのあと議会にかけます（<a href="https://www.city.maibara.lg.jp/soshiki/soumu/zaisei/yosan/r9_1/r9/24386.html" target="_blank" rel="noopener">米原市の日程</a>）。時期は市ごとに違います。</li>
+    <li>「お金が出る」は、国や県から市までの時期です。団体に入る時期は市との契約で決まるので、前払いや分割にできるかを契約の前に聞きます。</li>
     <li>間に合わないときは、年度の途中の補正予算か、次の年度をねらいます。</li>
     <li>市が委託先を公募で選ぶこともあります。提案した団体に決まるとは限りません。</li>
   </ul>
@@ -150,12 +152,12 @@ else{$("nl").textContent="締切のある募集はすべて終わりました";$
 const mx=Math.max(1,...D.map(left));
 $("cal").innerHTML=D.map(g=>`<a href="#${g.id}"><span class="d">${md(g.until)}</span><span><span class="n">${e(g.n)}</span><span class="t" style="display:block"><i class="${g.staff}" style="width:${Math.max(2,left(g)/mx*100)}%"></i></span></span></a>`).join("");
 const row=(k,v)=>v?`<dt>${k}</dt><dd>${e(v)}</dd>`:"";
-$("list").innerHTML=L.map(g=>`<article class="g" id="${g.id}"><div><p class="yen">${e(g.y)}<small>${e(g.ys||(/〜|最大|ほど|なし/.test(g.y)?"":"1件の上限"))}</small></p><p class="dl">${g.until?`${md(g.until)}（${wd(g.until)}）${hm(g)}まで<br><em>${left(g)?`あと${left(g)}日`:"今日まで"}</em>`:"いつでも出せる"}</p>${g.dn?`<p class="sn">${e(g.dn)}</p>`:""}${g.from&&Date.parse(g.from+"T00:00:00+09:00")>now?`<p class="sn">受付は${md(g.from)}から</p>`:""}</div>
-<div><h3>${e(g.n)}</h3><p class="org">${e(g.o)}</p>${g.warn?`<p class="warn">内容が変わったかもしれません。募集のページで確かめてください。</p>`:""}<p class="for">${e(g.f)}</p><p class="staff ${g.staff}">${S[g.staff]}</p>${g.sn?`<p class="sn">${e(g.sn)}</p>`:""}<dl>${row("出せる団体",g.w)}${row("お金の入り方",g.p)}${row("気をつける",g.c)}</dl><a class="go" href="${e(g.u)}" target="_blank" rel="noopener">募集のページを開く</a><p class="sn">${g.checked?`${jd(g.checked)}に原文で確認`:""}</p></div></article>`).join("");
+const NO="募集のページに書かれていない";$("list").innerHTML=L.map(g=>`<article class="g" id="${g.id}"><div><p class="yen">${e(g.y)}<small>${e(g.ys||(/〜|最大|ほど|なし/.test(g.y)?"":"1件の上限"))}</small></p><p class="dl">${g.until?`${md(g.until)}（${wd(g.until)}）${hm(g)}まで<br><em>${left(g)?`あと${left(g)}日`:"今日まで"}</em>`:"いつでも出せる"}</p>${g.dn?`<p class="sn">${e(g.dn)}</p>`:""}${g.from&&Date.parse(g.from+"T00:00:00+09:00")>now?`<p class="sn">受付は${md(g.from)}から</p>`:""}</div>
+<div><h3>${e(g.n)}</h3><p class="org">${e(g.o)}</p>${g.warn?`<p class="warn">内容が変わったかもしれません。募集のページで確かめてください。</p>`:""}<p class="for">${e(g.f)}</p><p class="staff ${g.staff}">${S[g.staff]}</p>${g.sn?`<p class="sn">${e(g.sn)}</p>`:""}<dl>${row("出せる団体",g.w)}${row("結果が出る",g.h||NO)}${row("お金が入る",g.p||NO)}${row("気をつける",g.c)}</dl><a class="go" href="${e(g.u)}" target="_blank" rel="noopener">募集のページを開く</a><p class="sn">${g.checked?`${jd(g.checked)}に原文で確認`:""}</p></div></article>`).join("");
 $("next").innerHTML=N.map(x=>`<div class="s"><b>${e(x.when)}</b><h3><a href="${e(x.u)}" target="_blank" rel="noopener">${e(x.n)}</a></h3><p>${e(x.f)}</p></div>`).join("");
-const share=c=>`<p class="yen">${e(c.y)}${c.ys?`<small>${e(c.ys)}</small>`:""}</p>`,tag=c=>`<p><span class="st${/来年度/.test(c.st)?" f":""}">${e(c.st)}</span></p>`,link=c=>`<a class="go" href="${e(c.u)}" target="_blank" rel="noopener">国や県の資料を開く</a><p class="sn">${jd(c.checked)}に原文で確認</p>`;
-$("ctop").innerHTML=C.filter(c=>c.top).map(c=>`<article class="g" id="${c.id}"><div>${share(c)}<p class="dl">${e(c.b)}</p></div><div>${tag(c)}<h3>${e(c.n)}</h3><p class="org">${e(c.o)}</p><p class="for">${e(c.f)}</p><dl>${row("NPOの役割",c.r)}${row("気をつける",c.c)}${row("話す時期",c.w)}${row("話す相手",c.q)}</dl>${link(c)}</div></article>`).join("");
-$("crest").innerHTML=C.filter(c=>!c.top).map(c=>`<article class="s" id="${c.id}">${share(c)}<h3>${e(c.n)}</h3><p class="org">${e(c.o)}</p><dl>${row("負担",c.b)}${row("できること",c.f)}${row("NPOの役割",c.r)}${row("気をつける",c.c)}${row("話す時期",c.w)}${row("話す相手",c.q)}</dl>${link(c)}</article>`).join("");
+const CS={y:"職員の人件費に使える",c:"人件費は条件つき",q:"人件費は市と要確認"},pay=c=>`<p class="staff ${c.staff}">${CS[c.staff]}</p><p class="sn">${e(c.sn)}</p>`,share=c=>`<p class="yen">${e(c.y)}${c.ys?`<small>${e(c.ys)}</small>`:""}</p>`,tag=c=>`<p><span class="st${/来年度/.test(c.st)?" f":""}">${e(c.st)}</span></p>`,link=c=>`<a class="go" href="${e(c.u)}" target="_blank" rel="noopener">国や県の資料を開く</a><p class="sn">${jd(c.checked)}に原文で確認</p>`;
+$("ctop").innerHTML=C.filter(c=>c.top).map(c=>`<article class="g" id="${c.id}"><div>${share(c)}<p class="dl">${e(c.b)}</p></div><div>${tag(c)}<h3>${e(c.n)}</h3><p class="org">${e(c.o)}</p><p class="for">${e(c.f)}</p>${pay(c)}<dl>${row("NPOの役割",c.r)}${row("決まる時期",c.h)}${row("お金が出る",c.p)}${row("気をつける",c.c)}${row("話す時期",c.w)}${row("話す相手",c.q)}</dl>${link(c)}</div></article>`).join("");
+$("crest").innerHTML=C.filter(c=>!c.top).map(c=>`<article class="s" id="${c.id}">${share(c)}<h3>${e(c.n)}</h3><p class="org">${e(c.o)}</p>${pay(c)}<dl>${row("負担",c.b)}${row("できること",c.f)}${row("NPOの役割",c.r)}${row("決まる時期",c.h)}${row("お金が出る",c.p)}${row("気をつける",c.c)}${row("話す時期",c.w)}${row("話す相手",c.q)}</dl>${link(c)}</article>`).join("");
 const F=["すべて","人件費に使える","居場所・支援","人を育てる","体験・学び","地域づくり"];
 let cur=F[0];
 const draw=()=>{$("fil").innerHTML=F.map((f,i)=>`<button id="f${i}" aria-pressed="${f===cur}">${f}</button>`).join("");let c=0;for(const g of L){const s=cur===F[0]||(cur===F[1]?g.staff==="y":g.t.includes(cur));$(g.id).hidden=!s;c+=s}$("cnt").textContent=`${c}件`};
