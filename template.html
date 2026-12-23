@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<meta name="description" content="NPO法人などが出せる、子ども・若者・地域の活動への助成の一覧。いくら出るか、職員の人件費に使えるか、いつまでかを比べて選べます。">
+<meta name="description" content="NPO法人などが出せる助成と、市役所や県に話して一緒に使う国の補助の一覧。いくら出るか、だれが負担するか、いつ動くかを比べて選べます。">
 <title>中高生の場に使える助成金</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500;800&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap">
 <style>
@@ -62,6 +62,18 @@ dt{color:var(--sub);font-weight:700}
 .s b{font-size:22px;font-weight:900;display:block}
 .s h3{font-size:17px;line-height:1.5}
 .s p{font-size:15px}
+.s .yen{font-size:24px;line-height:1.25;white-space:normal}
+.s .yen small{font-weight:700}
+.jump{display:inline-flex;align-items:center;min-height:44px;font-weight:900}
+.city{background:var(--hold)}
+.lead{max-width:44em;margin-top:10px}
+.city h3.sec{font-size:22px;margin-top:40px}
+.city .g h3{margin-top:4px}
+.st{display:inline-block;padding:2px 10px;font-size:14px;font-weight:900;box-shadow:inset 0 0 0 2px var(--ink)}
+.st.f{background:var(--ink);color:var(--bg);box-shadow:none}
+.talk{padding-left:1.4em;display:grid;gap:8px;max-width:46em;margin-top:12px}
+.city .s dl{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:4px 12px;margin-top:8px;font-size:15px}
+.city .s h3{margin-top:2px}
 .how{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 48px}
 .how ul{padding-left:1.2em;display:grid;gap:8px}
 [hidden]{display:none!important}
@@ -75,6 +87,7 @@ dt{color:var(--sub);font-weight:700}
   <div class="a">
     <h1><span class="nb">中高生の場に</span><span class="nb">使える助成金</span></h1>
     <p>NPO法人などが出せる、子ども・若者・地域の活動への助成を集めました。いくら出るか、職員の人件費に使えるか、いつまでかを比べて選べます。</p>
+    <p><a class="jump" href="#city">市役所に話しに行くものを見る</a></p>
     <div class="big"><span id="nl">いちばん近い締切まで</span><b id="nd"></b><span id="nn"></span></div>
   </div>
   <nav class="b" aria-label="締切の早い順">
@@ -90,6 +103,22 @@ dt{color:var(--sub);font-weight:700}
   <p class="cnt" id="cnt" aria-live="polite"></p>
   <div id="list"></div>
 </div></section>
+<section class="band city" id="city"><div class="in">
+  <h2>市役所に話しに行くもの</h2>
+  <p class="lead">NPOは直接出せませんが、市や県が使うと決めれば、委託などで一緒に進められる制度です。使うかどうかを決めるのは市や県です。</p>
+  <h3 class="sec">先に話すもの</h3>
+  <div id="ctop"></div>
+  <h3 class="sec">話の中身しだいで出すもの</h3>
+  <div class="ss" id="crest"></div>
+  <h3 class="sec">話しに行く前に</h3>
+  <ul class="talk">
+    <li>持っていくのは4つ。地域の中高生の困りごと、使えそうな制度の名前、市の負担がいくらになるか、自分たちが受け持てること。</li>
+    <li>聞くのは3つ。市の計画に合うか、もう使っている国の補助と重ならないか、いつまでに資料が要るか。</li>
+    <li>4月からの予算に入れてもらうには、前の年の夏から秋に話しておきます。たとえば米原市の2027年度の予算は、10月30日に各課の要求を締め切り、1月に市長が決め、そのあと議会にかけます（<a href="https://www.city.maibara.lg.jp/soshiki/soumu/zaisei/yosan/r9_1/r9/24386.html" target="_blank" rel="noopener">米原市の日程</a>）。時期は市ごとに違います。</li>
+    <li>間に合わないときは、年度の途中の補正予算か、次の年度をねらいます。</li>
+    <li>市が委託先を公募で選ぶこともあります。提案した団体に決まるとは限りません。</li>
+  </ul>
+</div></section>
 <section class="band next"><div class="in">
   <h2>次の募集を待つもの</h2>
   <p>時期は前の回から見込んだものです。次があるとは限りません。</p>
@@ -98,7 +127,7 @@ dt{color:var(--sub);font-weight:700}
 <section class="band"><div class="in how">
   <div><h2>出す前に</h2></div>
   <ul>
-    <li>このページは、AIが募集の原文を読んで書き、別のAIが原文と突き合わせて更新しています（最後の更新 <span id="up"></span>）。読み違いもありえるので、出す前に必ず要項を開いてください。</li>
+    <li>このページは、AIが募集の原文を読んで書き、別のAIが原文と突き合わせて更新しています（最後の更新 <span id="up"></span>）。市や県の制度は、国の予算が動く時期に見直します。読み違いもありえるので、出す前に必ず要項を開いてください。</li>
     <li>「要項で確認」は、公開されているページだけでは分からなかったものです。使えないという意味ではありません。</li>
     <li>市などの委託で行っている事業と同じ経費は、重ねて出せないのがふつうです。どの経費に使うかを先に分けておきます。</li>
     <li>ここに無い助成もあります。国の省庁の公募や県内の小さな基金は、抜けていることがあります。</li>
@@ -124,6 +153,9 @@ const row=(k,v)=>v?`<dt>${k}</dt><dd>${e(v)}</dd>`:"";
 $("list").innerHTML=L.map(g=>`<article class="g" id="${g.id}"><div><p class="yen">${e(g.y)}<small>${e(g.ys||(/〜|最大|ほど|なし/.test(g.y)?"":"1件の上限"))}</small></p><p class="dl">${g.until?`${md(g.until)}（${wd(g.until)}）${hm(g)}まで<br><em>${left(g)?`あと${left(g)}日`:"今日まで"}</em>`:"いつでも出せる"}</p>${g.dn?`<p class="sn">${e(g.dn)}</p>`:""}${g.from&&Date.parse(g.from+"T00:00:00+09:00")>now?`<p class="sn">受付は${md(g.from)}から</p>`:""}</div>
 <div><h3>${e(g.n)}</h3><p class="org">${e(g.o)}</p>${g.warn?`<p class="warn">内容が変わったかもしれません。募集のページで確かめてください。</p>`:""}<p class="for">${e(g.f)}</p><p class="staff ${g.staff}">${S[g.staff]}</p>${g.sn?`<p class="sn">${e(g.sn)}</p>`:""}<dl>${row("出せる団体",g.w)}${row("お金の入り方",g.p)}${row("気をつける",g.c)}</dl><a class="go" href="${e(g.u)}" target="_blank" rel="noopener">募集のページを開く</a><p class="sn">${g.checked?`${jd(g.checked)}に原文で確認`:""}</p></div></article>`).join("");
 $("next").innerHTML=N.map(x=>`<div class="s"><b>${e(x.when)}</b><h3><a href="${e(x.u)}" target="_blank" rel="noopener">${e(x.n)}</a></h3><p>${e(x.f)}</p></div>`).join("");
+const share=c=>`<p class="yen">${e(c.y)}${c.ys?`<small>${e(c.ys)}</small>`:""}</p>`,tag=c=>`<p><span class="st${/来年度/.test(c.st)?" f":""}">${e(c.st)}</span></p>`,link=c=>`<a class="go" href="${e(c.u)}" target="_blank" rel="noopener">国や県の資料を開く</a><p class="sn">${jd(c.checked)}に原文で確認</p>`;
+$("ctop").innerHTML=C.filter(c=>c.top).map(c=>`<article class="g" id="${c.id}"><div>${share(c)}<p class="dl">${e(c.b)}</p></div><div>${tag(c)}<h3>${e(c.n)}</h3><p class="org">${e(c.o)}</p><p class="for">${e(c.f)}</p><dl>${row("NPOの役割",c.r)}${row("気をつける",c.c)}${row("話す時期",c.w)}${row("話す相手",c.q)}</dl>${link(c)}</div></article>`).join("");
+$("crest").innerHTML=C.filter(c=>!c.top).map(c=>`<article class="s" id="${c.id}">${share(c)}<h3>${e(c.n)}</h3><p class="org">${e(c.o)}</p><dl>${row("負担",c.b)}${row("できること",c.f)}${row("NPOの役割",c.r)}${row("気をつける",c.c)}${row("話す時期",c.w)}${row("話す相手",c.q)}</dl>${link(c)}</article>`).join("");
 const F=["すべて","人件費に使える","居場所・支援","人を育てる","体験・学び","地域づくり"];
 let cur=F[0];
 const draw=()=>{$("fil").innerHTML=F.map((f,i)=>`<button id="f${i}" aria-pressed="${f===cur}">${f}</button>`).join("");let c=0;for(const g of L){const s=cur===F[0]||(cur===F[1]?g.staff==="y":g.t.includes(cur));$(g.id).hidden=!s;c+=s}$("cnt").textContent=`${c}件`};
